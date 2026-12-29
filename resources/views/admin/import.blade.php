@@ -1,0 +1,5 @@
+@extends('layout')
+@section('title','Impor Excel')
+@section('content')
+<h1>Impor bank soal</h1><p class="muted">Impor maksimal 500 soal per berkas XLSX atau CSV.</p><section class="panel narrow stack"><a href="{{ route('admin.template') }}" class="btn secondary">Unduh template Excel</a><ol><li>Gunakan header dan urutan kolom template.</li><li>Pastikan nama kategori, topik, dan subtopik sesuai menu Kategori & topik.</li><li>Isi kunci A–E, kesulitan mudah/sedang/sulit, aktif 1/0, bobot TKP.</li><li>Hapus contoh jika tidak diperlukan. Rumus tidak diperbolehkan.</li></ol><form method="post" enctype="multipart/form-data" class="stack">@csrf<label>Berkas Excel<input name="file" type="file" accept=".xlsx,.csv" required></label><button class="btn primary">Impor soal</button></form></section>@isset($result)<section class="panel"><h2>Laporan impor</h2><div class="metrics two"><x-metric label="Berhasil" :value="$result['created']"/><x-metric label="Gagal" :value="count($result['errors'])"/></div>@foreach($result['errors'] as $e)<div class="notice error">{{ $e }}</div>@endforeach</section>@endisset
+@endsection

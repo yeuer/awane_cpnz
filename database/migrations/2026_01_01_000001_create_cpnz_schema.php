@@ -1,0 +1,29 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+    private const TABLES = ['users','sessions','cache','cache_locks','categories','topics','questions','question_options','exam_configs','exam_attempts','exam_questions','exam_answers','practice_sessions','question_favorites','learning_progress','activity_logs','app_settings'];
+    public function up(): void {
+        // Do not silently adopt a foreign schema or alter existing application data.
+        foreach(self::TABLES as $table) if(Schema::hasTable($table)) throw new RuntimeException("Tabel $table sudah ada tanpa migration Awane yang sesuai. Instalasi dihentikan untuk melindungi data.");
+        Schema::create('users',function(Blueprint $t){$t->id();$t->string('name');$t->string('email')->unique();$t->string('password')->nullable();$t->string('google_id')->nullable()->unique();$t->string('role',20)->default('participant')->index();$t->boolean('active')->default(true);$t->timestamp('last_seen_at')->nullable()->index();$t->rememberToken();$t->timestamps();});
+        Schema::create('sessions',function(Blueprint $t){$t->string('id')->primary();$t->foreignId('user_id')->nullable()->index();$t->string('ip_address',45)->nullable();$t->text('user_agent')->nullable();$t->longText('payload');$t->integer('last_activity')->index();});
+        Schema::create('cache',function(Blueprint $t){$t->string('key')->primary();$t->mediumText('value');$t->integer('expiration')->index();});
+        Schema::create('cache_locks',function(Blueprint $t){$t->string('key')->primary();$t->string('owner');$t->integer('expiration');});
+        Schema::create('categories',function(Blueprint $t){$t->id();$t->string('code',10)->unique();$t->string('name');$t->boolean('active')->default(true);$t->timestamps();});
+        Schema::create('topics',function(Blueprint $t){$t->id();$t->foreignId('category_id')->constrained();$t->foreignId('parent_id')->nullable()->constrained('topics');$t->string('name');$t->boolean('active')->default(true);$t->timestamps();$t->index(['category_id','parent_id']);});
+        Schema::create('questions',function(Blueprint $t){$t->id();$t->foreignId('category_id')->constrained();$t->foreignId('topic_id')->constrained();$t->text('body');$t->string('image_path')->nullable();$t->text('explanation');$t->string('difficulty',15)->index();$t->string('reference')->nullable();$t->string('blueprint',50)->default('Contoh 2026');$t->boolean('active')->default(true);$t->timestamps();$t->softDeletes();$t->index(['category_id','topic_id','active']);});
+        Schema::create('question_options',function(Blueprint $t){$t->id();$t->foreignId('question_id')->constrained();$t->char('label',1);$t->text('body');$t->boolean('is_correct')->default(false);$t->unsignedSmallInteger('weight')->default(0);$t->timestamps();$t->unique(['question_id','label']);});
+        Schema::create('exam_configs',function(Blueprint $t){$t->id();$t->string('name');$t->text('description')->nullable();$t->unsignedInteger('duration_minutes');$t->json('rules');$t->boolean('active')->default(true);$t->timestamps();});
+        Schema::create('exam_attempts',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained();$t->foreignId('exam_config_id')->nullable()->constrained();$t->string('kind',20);$t->string('mode',20);$t->string('status',20)->default('running');$t->string('title');$t->json('rules');$t->timestamp('started_at');$t->timestamp('expires_at')->nullable();$t->timestamp('finished_at')->nullable();$t->json('result')->nullable();$t->unsignedInteger('score_total')->nullable();$t->decimal('score_percentage',5,1)->nullable();$t->boolean('passed')->nullable();$t->timestamps();$t->index(['user_id','status','kind']);$t->index(['status','expires_at']);$t->index(['kind','status']);$t->index(['user_id','kind','status','finished_at']);});
+        Schema::create('exam_questions',function(Blueprint $t){$t->id();$t->foreignId('exam_attempt_id')->constrained();$t->foreignId('question_id')->constrained();$t->unsignedInteger('position');$t->json('snapshot');$t->timestamps();$t->unique(['exam_attempt_id','position']);$t->unique(['exam_attempt_id','question_id']);});
+        Schema::create('exam_answers',function(Blueprint $t){$t->id();$t->foreignId('exam_question_id')->unique()->constrained();$t->char('selected',1)->nullable();$t->boolean('doubtful')->default(false);$t->timestamp('answered_at')->nullable();$t->timestamps();});
+        Schema::create('practice_sessions',function(Blueprint $t){$t->id();$t->foreignId('exam_attempt_id')->unique()->constrained();$t->json('filters');$t->timestamps();});
+        Schema::create('question_favorites',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained();$t->foreignId('question_id')->constrained();$t->timestamps();$t->unique(['user_id','question_id']);});
+        Schema::create('learning_progress',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained();$t->foreignId('question_id')->constrained();$t->unsignedInteger('answered')->default(0);$t->unsignedInteger('correct')->default(0);$t->unsignedInteger('wrong')->default(0);$t->boolean('last_wrong')->default(false);$t->timestamps();$t->unique(['user_id','question_id']);});
+        Schema::create('activity_logs',function(Blueprint $t){$t->id();$t->foreignId('user_id')->nullable()->constrained();$t->string('action');$t->json('details')->nullable();$t->timestamps();$t->index('created_at');});
+        Schema::create('app_settings',function(Blueprint $t){$t->id();$t->string('key')->unique();$t->text('value');$t->timestamps();});
+    }
+    public function down(): void { throw new RuntimeException('Rollback skema awal dinonaktifkan untuk melindungi data. Pulihkan backup secara terencana.'); }
+};

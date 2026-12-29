@@ -1,0 +1,6 @@
+<?php $__env->startSection('title',$source==='favorites'?'Soal favorit':'Soal pernah salah'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="split"><h1><?php echo $__env->yieldContent('title'); ?></h1><a class="btn primary" href="<?php echo e(route('practice',['source'=>$source])); ?>">Latihan dari koleksi</a></div><section class="panel"><?php $__empty_1 = true; $__currentLoopData = $questions; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $q): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><div class="line"><span class="tag"><?php echo e($q->category->code); ?></span><p class="preline"><?php echo e($q->body); ?></p><small><?php echo e($q->topic->name); ?> · <?php echo e($q->difficulty); ?></small></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><div class="empty">Belum ada soal dalam koleksi ini.</div><?php endif; ?><?php echo e($questions->links('partials.pagination')); ?></section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\awane_cpnz\resources\views\exam\collection.blade.php ENDPATH**/ ?>

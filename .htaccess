@@ -1,0 +1,7 @@
+# Protect project files if Laragon points to the project root.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.env|\.git|vendor|storage|app|bootstrap|config|database|resources|routes|tests|scripts|lang|node_modules|tests-js|docs)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:composer\.(json|lock)|package(-lock)?\.json|artisan|(?:INSTALL|START_SCHEDULER|UPDATE_BANK_SOAL|TEST)\.bat|(?:README|QA_REPORT)\.md|phpunit\.xml)$ - [F,L,NC]
+    RewriteRule ^(?!public(?:/|$))(.*)$ public/$1 [L]
+</IfModule>

@@ -1,0 +1,6 @@
+<?php $__env->startSection('title','Profil'); ?>
+<?php $__env->startSection('content'); ?>
+<h1>Profil saya</h1><p class="muted">Kelola nama dan keamanan akun.</p><section class="panel narrow"><form method="post" class="stack"><?php echo csrf_field(); ?><label>Nama lengkap<input name="name" value="<?php echo e(old('name',auth()->user()->name)); ?>" required></label><label>Email<input value="<?php echo e(auth()->user()->email); ?>" disabled></label><?php if(auth()->user()->password): ?><h3>Ganti password (opsional)</h3><label>Password saat ini<input type="password" name="current_password"></label><label>Password baru<input type="password" name="password" minlength="8"></label><label>Konfirmasi password baru<input type="password" name="password_confirmation"></label><?php endif; ?><button class="btn primary">Simpan profil</button></form></section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layout', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\awane_cpnz\resources\views\profile.blade.php ENDPATH**/ ?>

@@ -1,0 +1,226 @@
+[
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Gudang menguji tiga metode pengemasan selama empat pekan. Metode P menghasilkan 2, 1, 2, dan 1 barang rusak; Q menghasilkan 5, 4, 3, dan 2; R menghasilkan 1, 6, 1, dan 6. Setiap metode digunakan untuk volume dan jenis barang yang sama. Jika prioritasnya adalah kerusakan rendah dan hasil yang stabil, rekomendasi sementara yang paling didukung data adalah ...",
+    "options": [
+      "Memilih Q karena pasti mencapai nol kerusakan dalam dua pekan",
+      "Memilih R karena kerusakannya selalu menurun",
+      "Memilih P sambil melanjutkan pemantauan karena kerusakannya konsisten rendah",
+      "Menganggap ketiga metode sama efektif karena diuji selama waktu yang sama",
+      "Memilih R karena dua kali mencapai hasil terbaik"
+    ],
+    "key": "C",
+    "explanation": "Jawaban: Memilih P sambil melanjutkan pemantauan karena kerusakannya konsisten rendah.\n\nPembahasan:\nP memiliki total kerusakan 6 (rata-rata 1,5) dan rentang 1–2; Q total 14 dan R total 14. P memenuhi dua kriteria, yaitu tingkat kerusakan rendah dan konsistensi. Tren Q menurun, tetapi tidak menjamin tercapainya nol; R berfluktuasi. Rekomendasi bersifat sementara karena pengamatan baru empat pekan."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Di sebuah kecamatan, pengaduan tertulis meningkat setelah kanal pengaduan daring dibuka. Pada saat yang sama, survei independen menunjukkan kepuasan warga tetap, dan data jumlah warga yang dilayani tidak banyak berubah. Penjelasan yang paling masuk akal untuk diuji lebih lanjut adalah ...",
+    "options": [
+      "Warga yang puas sama sekali tidak pernah mengadu",
+      "Survei kepuasan pasti salah karena bertentangan dengan pengaduan",
+      "Kanal yang lebih mudah diakses mendorong lebih banyak warga mencatat pengaduan tanpa harus berarti kualitas layanan memburuk",
+      "Jumlah seluruh masalah pasti tetap karena jumlah warga yang dilayani tidak berubah",
+      "Kualitas layanan pasti menurun karena semua kenaikan jumlah pengaduan merupakan bukti penurunan kualitas"
+    ],
+    "key": "C",
+    "explanation": "Jawaban: Kanal yang lebih mudah diakses mendorong lebih banyak warga mencatat pengaduan tanpa harus berarti kualitas layanan memburuk.\n\nPembahasan:\nJumlah pengaduan dipengaruhi jumlah masalah sekaligus kesempatan atau kemauan melapor. Akses yang lebih mudah dapat menaikkan angka laporan, sementara kepuasan agregat tidak berubah. Data tidak memastikan penjelasan ini, sehingga perlu membandingkan jenis laporan, proporsi pengguna, dan pengalaman warga. Pilihan lain menyimpulkan sebab atau kepastian yang belum didukung."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Sebuah perpustakaan mencatat pengunjung hari kerja selama dua minggu. Pada kedua minggu itu, Selasa dan Kamis lebih ramai daripada hari lainnya. Kedua hari tersebut merupakan jadwal kelas membaca. Minggu berikutnya kelas Selasa dibatalkan, sedangkan kelas Kamis tetap berjalan. Prediksi yang paling beralasan adalah ...",
+    "options": [
+      "Pembatalan kelas membuktikan seluruh kunjungan selama dua minggu disebabkan kelas",
+      "Kamis pasti lebih ramai daripada jumlah kunjungan semua hari lainnya",
+      "Selasa tetap pasti paling ramai karena hari dalam kalender tidak berubah",
+      "Selasa berpeluang lebih sepi daripada Selasa sebelumnya, sedangkan Kamis mungkin tetap ramai, meski faktor lain dapat memengaruhi",
+      "Selasa tidak akan memiliki satu pun pengunjung"
+    ],
+    "key": "D",
+    "explanation": "Jawaban: Selasa berpeluang lebih sepi daripada Selasa sebelumnya, sedangkan Kamis mungkin tetap ramai, meski faktor lain dapat memengaruhi.\n\nPembahasan:\nPola keramaian berkaitan dengan jadwal kelas pada dua pekan. Ketika salah satu kelas dibatalkan, masuk akal memperkirakan penurunan relatif pada hari itu. Namun observasi tidak mengisolasi semua faktor, misalnya cuaca, jadwal sekolah, atau acara lain. Karena itu gunakan prediksi berpeluang, bukan jaminan mutlak."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Dua kelompok mengikuti pelatihan yang sama. Kelompok A berlatih dari contoh soal sebelum tes dan rata-rata naik 12 poin. Kelompok B tidak mendapat contoh dan naik 4 poin. Setelah ditelusuri, kemampuan awal A jauh lebih rendah daripada B. Bukti tambahan paling berguna untuk menilai kontribusi contoh soal adalah ...",
+    "options": [
+      "Memilih lima peserta dengan kenaikan terbesar dari A",
+      "Membandingkan kelompok dengan tingkat kemampuan awal sebanding dan membagikan akses contoh secara acak",
+      "Mengabaikan nilai awal karena semua peserta mengerjakan tes akhir",
+      "Menambah jumlah peserta A saja agar rata-rata A semakin akurat",
+      "Menghitung selisih 12 dan 4 lalu menyatakan contoh soal pasti memberi tambahan 8 poin bagi semua"
+    ],
+    "key": "B",
+    "explanation": "Jawaban: Membandingkan kelompok dengan tingkat kemampuan awal sebanding dan membagikan akses contoh secara acak.\n\nPembahasan:\nKemampuan awal dapat memengaruhi besarnya kenaikan, termasuk karena ruang perbaikan yang lebih luas. Perbandingan kelompok yang setara atau penempatan acak membantu mengurangi pengaruh faktor perancu. Selisih rata-rata 8 poin adalah hasil pengamatan, bukan bukti pasti besarnya efek kausal."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Sebuah layanan pengiriman mencatat 60 pesanan minggu pertama dengan 6 keluhan keterlambatan. Minggu kedua ada 120 pesanan dan 9 keluhan. Minggu ketiga ada 200 pesanan dan 10 keluhan. Apa simpulan sementara yang paling tepat?",
+    "options": [
+      "Minggu ketiga pasti tidak ada keterlambatan nyata",
+      "Kinerja pasti semakin buruk karena jumlah keluhan selalu naik",
+      "Seluruh pelanggan minggu ketiga pasti lebih puas",
+      "Proporsi keluhan turun meskipun jumlah keluhan bertambah, sehingga indikator keluhan relatif terhadap volume membaik",
+      "Tidak mungkin membandingkan keluhan karena volume pesanan berbeda"
+    ],
+    "key": "D",
+    "explanation": "Jawaban: Proporsi keluhan turun meskipun jumlah keluhan bertambah, sehingga indikator keluhan relatif terhadap volume membaik.\n\nPembahasan:\nProporsi keluhan adalah 6/60 = 10%, 9/120 = 7,5%, dan 10/200 = 5%. Angka absolut meningkat tetapi rasio keluhan menurun. Hal ini mendukung perbaikan indikator relatif, bukan bukti semua pengiriman tepat waktu atau semua pelanggan puas. Perbandingan rasio justru diperlukan ketika volume berbeda."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Survei transportasi di sebuah kota melibatkan 200 penumpang yang diwawancarai di stasiun kereta pada jam berangkat kerja. Sebanyak 80% menyatakan kereta merupakan moda terbaik. Media lokal ingin menyimpulkan bahwa 80% seluruh warga kota memilih kereta. Tanggapan paling tepat adalah ...",
+    "options": [
+      "Data mendukung preferensi responden di stasiun, tetapi perlu sampel warga dari berbagai moda, wilayah, dan waktu sebelum menggeneralisasi",
+      "Kesimpulan media salah dan pasti kurang dari 20% warga menyukai kereta",
+      "Tidak ada informasi berguna yang dapat diperoleh dari survei tersebut",
+      "Kesimpulan media pasti benar karena 200 merupakan jumlah sampel yang banyak",
+      "Survei perlu mengulang pertanyaan hanya kepada penumpang yang sama"
+    ],
+    "key": "A",
+    "explanation": "Jawaban: Data mendukung preferensi responden di stasiun, tetapi perlu sampel warga dari berbagai moda, wilayah, dan waktu sebelum menggeneralisasi.\n\nPembahasan:\nSampel di stasiun pada jam tertentu berpeluang lebih banyak memuat pengguna kereta. Angka 80% mewakili responden yang diwawancarai, belum tentu populasi kota. Sampel lebih beragam dapat mengurangi bias pemilihan; data awal tetap berguna untuk memahami preferensi kelompok yang disurvei."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Pada empat pengujian, pompa A menghasilkan tekanan rendah setiap kali saringan dipenuhi endapan. Saat saringan dibersihkan, tekanan kembali normal. Pompa B yang memiliki saringan bersih pernah mengalami tekanan rendah karena tegangan listrik turun. Dari observasi tersebut, generalisasi yang paling kuat adalah ...",
+    "options": [
+      "Pembersihan saringan tidak pernah bermanfaat",
+      "Saringan kotor selalu menaikkan tekanan",
+      "Setiap tekanan rendah pasti disebabkan saringan kotor",
+      "Semua pompa bertekanan rendah pasti mengalami gangguan listrik",
+      "Saringan kotor dapat menjadi penyebab tekanan rendah, tetapi pemeriksaan tegangan dan faktor lain tetap perlu"
+    ],
+    "key": "E",
+    "explanation": "Jawaban: Saringan kotor dapat menjadi penyebab tekanan rendah, tetapi pemeriksaan tegangan dan faktor lain tetap perlu.\n\nPembahasan:\nKejadian berulang pada A mendukung hipotesis hubungan endapan dengan penurunan tekanan. Kejadian pada B merupakan contoh bahwa gejala serupa dapat mempunyai penyebab lain. Generalisasi yang tepat mengakui satu kemungkinan penyebab tanpa menganggapnya satu-satunya."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Tim audit menemukan bahwa dari 40 formulir yang dikirim menggunakan perangkat lama, 8 memiliki kesalahan tanggal. Dari 40 formulir menggunakan perangkat baru, 2 salah tanggal. Perangkat lama dipakai oleh petugas baru, sedangkan perangkat baru digunakan oleh petugas berpengalaman. Jika ingin membedakan pengaruh perangkat dan pengalaman petugas, rancangan pengecekan terbaik adalah ...",
+    "options": [
+      "Membandingkan kembali petugas baru dengan perangkat lama dan petugas berpengalaman dengan perangkat baru",
+      "Menguji petugas baru dan berpengalaman pada kedua jenis perangkat dengan prosedur serta jumlah tugas yang sebanding",
+      "Mengganti seluruh perangkat lama dan langsung menyatakan penyebab sudah pasti",
+      "Mencatat hanya kesalahan dari petugas baru",
+      "Mengambil kesimpulan bahwa pengalaman tidak berpengaruh karena perangkat berbeda"
+    ],
+    "key": "B",
+    "explanation": "Jawaban: Menguji petugas baru dan berpengalaman pada kedua jenis perangkat dengan prosedur serta jumlah tugas yang sebanding.\n\nPembahasan:\nAda dua faktor yang berubah bersamaan, yakni jenis perangkat dan pengalaman. Pengujian silang membuat masing-masing kelompok memakai kedua perangkat sehingga perbedaan hasil dapat dibandingkan dengan faktor lain lebih terkendali. Data awal menunjukkan asosiasi, bukan sebab tunggal."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Di tiga desa, setelah jadwal pengumpulan sampah dibuat tetap, jumlah sampah yang tertinggal menurun. Desa keempat mencoba jadwal tetap tetapi sampah tetap banyak tertinggal; catatan menunjukkan kendaraan angkut sering tidak hadir. Kesimpulan bersyarat yang paling didukung adalah ...",
+    "options": [
+      "Sampah yang tertinggal membuktikan bahwa jadwal tidak berguna di semua desa",
+      "Jadwal yang jelas cenderung membantu jika pelaksanaan pengangkutan juga berjalan konsisten",
+      "Jadwal tetap selalu berhasil tanpa syarat",
+      "Kendaraan angkut tidak ada hubungannya dengan hasil pengumpulan",
+      "Semua warga desa keempat tidak mematuhi aturan"
+    ],
+    "key": "B",
+    "explanation": "Jawaban: Jadwal yang jelas cenderung membantu jika pelaksanaan pengangkutan juga berjalan konsisten.\n\nPembahasan:\nHasil tiga desa mendukung manfaat jadwal tetap, tetapi desa keempat menunjukkan bahwa jadwal tertulis saja mungkin tidak cukup. Kehadiran armada menjadi kondisi pelaksanaan yang relevan. Kesimpulan bersyarat menjelaskan pola sekaligus pengecualian tanpa menyalahkan warga atau menyatakan sebab pasti."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Selama enam bulan, sebuah tim mencatat isu sistem yang terjadi pada Senin: 3, 4, 4, 5, 5, dan 6 kejadian. Namun frekuensi hari Senin dalam setiap bulan berbeda, yaitu 4, 5, 4, 5, 4, dan 5 hari. Sebelum menyatakan risiko gangguan setiap Senin meningkat, analisis yang paling tepat adalah ...",
+    "options": [
+      "Menyimpulkan Senin adalah hari paling berisiko tanpa data hari lainnya",
+      "Mengabaikan perbedaan jumlah hari lalu menyatakan kenaikan selalu tetap",
+      "Membagi setiap angka dengan enam karena ada enam bulan pengamatan",
+      "Membandingkan jumlah gangguan per hari Senin dan meneliti pola beban kerja atau perubahan sistem",
+      "Membandingkan angka 3 dan 6 saja karena nilai akhir dua kali nilai awal"
+    ],
+    "key": "D",
+    "explanation": "Jawaban: Membandingkan jumlah gangguan per hari Senin dan meneliti pola beban kerja atau perubahan sistem.\n\nPembahasan:\nJumlah kejadian dipengaruhi jumlah kesempatan terjadinya gangguan. Rasio per Senin masing-masing 0,75; 0,8; 1; 1; 1,25; 1,2. Ada kecenderungan naik tetapi tidak monoton. Faktor beban kerja dan perubahan sistem juga relevan. Tanpa data hari lain, tidak bisa membandingkan risiko lintas hari."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Dalam tiga kegiatan, peserta diberi instruksi berbeda. Instruksi tertulis saja menghasilkan banyak pertanyaan ulang; instruksi lisan saja menghasilkan beberapa kesalahan urutan; kombinasi tertulis dan demonstrasi menghasilkan pertanyaan dan kesalahan paling sedikit. Penyelenggara ingin memperbaiki kegiatan keempat yang pesertanya belum dikenal. Keputusan paling beralasan berdasarkan bukti saat ini adalah ...",
+    "options": [
+      "Mencoba kombinasi tertulis dan demonstrasi, lalu menilai apakah pola manfaat berulang pada peserta baru",
+      "Memilih instruksi lisan saja karena paling cepat disampaikan tanpa menilai hasil",
+      "Membuang semua instruksi tertulis karena diperlukan demonstrasi",
+      "Memastikan bahwa tidak ada seorang pun akan melakukan kesalahan dengan kombinasi tersebut",
+      "Menyatakan kemampuan membaca menentukan semua perbedaan hasil"
+    ],
+    "key": "A",
+    "explanation": "Jawaban: Mencoba kombinasi tertulis dan demonstrasi, lalu menilai apakah pola manfaat berulang pada peserta baru.\n\nPembahasan:\nPengamatan awal mendukung kombinasi metode sebagai pilihan yang layak dicoba. Peserta baru mungkin berbeda kemampuan dan kebutuhannya, sehingga hasil perlu diukur kembali. Tidak ada dasar untuk menjamin bebas kesalahan atau menetapkan kemampuan membaca sebagai satu-satunya penyebab."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Sebuah pusat layanan melaporkan penurunan waktu tunggu setelah memakai sistem antrean baru. Seorang analis mengajukan dua hipotesis: sistem mempercepat pembagian antrean, atau tambahan petugas yang mulai bekerja pada minggu yang sama mengurangi beban. Data mana paling mampu membantu membedakan kedua hipotesis?",
+    "options": [
+      "Pendapat petugas yang paling menyukai sistem baru",
+      "Total biaya pembelian sistem antrean",
+      "Jumlah petugas pada minggu terakhir saja",
+      "Satu foto ruang tunggu setelah sistem digunakan",
+      "Data periode dengan jumlah petugas sama sebelum dan sesudah sistem baru, serta waktu pembagian antrean per pemohon"
+    ],
+    "key": "E",
+    "explanation": "Jawaban: Data periode dengan jumlah petugas sama sebelum dan sesudah sistem baru, serta waktu pembagian antrean per pemohon.\n\nPembahasan:\nKedua hipotesis masuk akal karena perubahan terjadi bersamaan. Perbandingan sebelum dan sesudah pada jumlah petugas yang sebanding mengendalikan perubahan tenaga kerja, sementara waktu pembagian antrean membantu menilai mekanisme yang diduga dipengaruhi sistem. Biaya, opini, dan satu foto tidak dapat memisahkan efek kedua perubahan."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sedang",
+    "body": "Penjualan tiga pasar tradisional mengalami penurunan saat hujan deras. Pasar keempat yang memiliki area belanja beratap tidak mengalami penurunan yang berarti meski hujan dengan intensitas mirip. Dugaan lanjutan yang paling layak diperiksa adalah ...",
+    "options": [
+      "Perlindungan dari hujan mungkin mengurangi dampak cuaca terhadap kunjungan dan penjualan, dengan mempertimbangkan faktor lainnya",
+      "Pasar beratap tidak pernah terpengaruh kondisi cuaca apa pun",
+      "Tidak ada hubungan antara kondisi tempat pasar dan perilaku pembeli",
+      "Hujan selalu mengurangi penjualan di semua pasar",
+      "Semua perbedaan penjualan pasti disebabkan harga barang"
+    ],
+    "key": "A",
+    "explanation": "Jawaban: Perlindungan dari hujan mungkin mengurangi dampak cuaca terhadap kunjungan dan penjualan, dengan mempertimbangkan faktor lainnya.\n\nPembahasan:\nPola di tiga pasar dan pengecualian di pasar beratap mendukung kemungkinan peran kenyamanan atau keterlindungan lokasi. Untuk menguji dugaan, perhatikan jumlah pengunjung, tipe barang, jam operasi, dan kondisi pasar yang sebanding. Pengamatan belum membuktikan atap sebagai satu-satunya sebab."
+  },
+  {
+    "category": "TIU",
+    "topic": "Verbal",
+    "subtopic": "Penalaran induktif",
+    "difficulty": "sulit",
+    "body": "Uji coba aplikasi dilakukan kepada 12 pegawai. Sepuluh menyelesaikan tugas dan melaporkan aplikasi mudah digunakan, tetapi dua peserta yang mengandalkan pembaca layar tidak dapat menyelesaikan tugas. Tim menargetkan aplikasi dapat dipakai seluruh pegawai. Kesimpulan evaluasi yang paling relevan dengan target itu adalah ...",
+    "options": [
+      "Aplikasi harus ditolak tanpa meneliti sumber kendala",
+      "Hasil dua peserta harus dihapus karena berbeda dari mayoritas",
+      "Sebagian besar responden berhasil, namun kendala aksesibilitas berulang pada kelompok tertentu menunjukkan perlunya pengujian dan perbaikan sebelum penerapan luas",
+      "Aplikasi sudah memenuhi target semua pegawai karena dukungan mayoritas",
+      "Dua kegagalan membuktikan aplikasi sulit bagi setiap pengguna"
+    ],
+    "key": "C",
+    "explanation": "Jawaban: Sebagian besar responden berhasil, namun kendala aksesibilitas berulang pada kelompok tertentu menunjukkan perlunya pengujian dan perbaikan sebelum penerapan luas.\n\nPembahasan:\nMayoritas berhasil, tetapi tujuan dapat dipakai seluruh pegawai berbeda dengan sekadar kepuasan mayoritas. Kedua pengguna pembaca layar menunjukkan pola hambatan yang penting bagi tujuan aksesibilitas. Temuan ini perlu diuji dengan lebih banyak pengguna terkait dan perbaikan terukur, bukan diabaikan atau digeneralisasi pada semua pengguna."
+  }
+]

@@ -1,0 +1,5 @@
+@extends('layout')
+@section('title','Riwayat peserta')
+@section('content')
+<h1>Riwayat peserta</h1><section class="panel"><form class="filters"><input name="user" value="{{ request('user') }}" placeholder="Cari peserta / email"><button class="btn secondary">Cari</button></form><div class="table-wrap"><table><thead><tr><th>Peserta</th><th>Paket</th><th>Mulai</th><th>Status</th><th>Nilai</th><th></th></tr></thead><tbody>@forelse($attempts as $a)<tr><td>{{ $a->user->name }}<small>{{ $a->user->email }}</small>@if($a->user->role==='admin')<span class="tag">Uji coba admin</span>@endif</td><td>{{ $a->title }}</td><td>{{ $a->started_at->format('d/m/Y H:i') }}</td><td>{{ $a->status==='finished'?'Selesai':'Berlangsung' }}</td><td>{{ $a->result['total']??'—' }}</td><td>@if($a->status==='finished')<a class="btn secondary" href="{{ route('admin.attempts.audit',$a) }}">Detail</a>@endif</td></tr>@empty<tr><td colspan="6">Belum ada riwayat.</td></tr>@endforelse</tbody></table></div>{{ $attempts->links('partials.pagination') }}</section>
+@endsection

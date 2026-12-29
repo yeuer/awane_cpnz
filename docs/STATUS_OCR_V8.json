@@ -1,0 +1,17 @@
+{
+  "unique_pdfs": 223,
+  "pdf_pages": 16142,
+  "low_text_pdf_count": 85,
+  "low_text_pdf_pages": 10111,
+  "ocr_unique_page_outputs": 1944,
+  "ocr_secondary_layout_outputs": 393,
+  "ocr_unique_page_union": 1944,
+  "documents_with_ocr": 28,
+  "ocr_readable_indicators": {
+    "conf>=85": 1477,
+    "text>=100": 1688
+  },
+  "inventory_docs_completed": 32,
+  "full_inventory_complete": false,
+  "note": "Snapshot pekerjaan, bukan seluruh OCR. Tesseract eng; hasil OCR tidak otomatis diimpor. ID 029: render gambar beberapa halaman rusak pada MuPDF dan Poppler. Encrypted 067 dan 080 memerlukan password."
+}

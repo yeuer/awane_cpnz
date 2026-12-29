@@ -1,0 +1,74 @@
+# Berhitung
+sedang|Hitung 3/4 + 5/6 − 1/3.|5/4|1/2|7/12|3/2|17/12|Samakan penyebut menjadi 12: 9/12 + 10/12 − 4/12 = 15/12. Sederhanakan dengan membagi pembilang dan penyebut oleh 3, sehingga 5/4.
+mudah|Manakah hasil dari 2,4 × 0,35?|0,84|8,4|0,084|0,74|1,2|Hitung 24 × 35 = 840. Dua faktor memiliki total tiga angka di belakang koma. Letakkan koma tiga posisi dari kanan: 0,840 = 0,84.
+sedang|Hitung (−8)² − 3³ + 2 × (−5).|27|47|−101|37|21|Pangkat dikerjakan dahulu: (−8)² = 64 dan 3³ = 27. Perkalian 2 × (−5) = −10. Jadi 64 − 27 − 10 = 27.
+sedang|Tentukan nilai √144 + ∛125 − √49.|10|0|12|14|22|√144 = 12 karena 12² = 144; ∛125 = 5 karena 5³ = 125; √49 = 7. Jumlahnya 12 + 5 − 7 = 10.
+sedang|Jika 3(2x − 5) = 27, berapakah x?|7|2|4|9|12|Bagi kedua ruas dengan 3 menjadi 2x − 5 = 9. Tambah 5 pada kedua ruas: 2x = 14. Bagi 2, x = 7.
+sulit|Jika x + y = 15 dan 2x − y = 9, berapa nilai xy?|56|54|45|60|36|Jumlahkan persamaan: 3x = 24 sehingga x = 8. Dari x + y = 15 diperoleh y = 7. Maka xy = 8 × 7 = 56.
+sedang|Dua bilangan memiliki FPB 12 dan KPK 180. Jika satu bilangan 36, bilangan lainnya adalah ...|60|48|72|90|120|Untuk dua bilangan positif, hasil kali kedua bilangan = FPB × KPK. Bilangan yang dicari = 12 × 180 ÷ 36 = 60. FPB(36,60)=12 dan KPK=180.
+mudah|Berapa sisa pembagian 347 oleh 9?|5|2|3|7|8|Jumlah angka 3 + 4 + 7 = 14; sisa pembagian 14 oleh 9 adalah 5. Alternatifnya 347 = 9 × 38 + 5.
+sulit|Berapa nilai 2⁵ × 4³ ÷ 8²?|32|8|16|64|128|Ubah ke basis 2: 4³ = (2²)³ = 2⁶; 8² = (2³)² = 2⁶. Maka 2⁵ × 2⁶ ÷ 2⁶ = 2⁵ = 32.
+sedang|Jika 1/x + 1/6 = 1/4, berapa x?|12|2|3|10|24|Pindahkan 1/6: 1/x = 1/4 − 1/6 = 3/12 − 2/12 = 1/12. Maka x = 12.
+mudah|Persentase yang setara dengan 7/20 adalah ...|35%|7%|14%|25%|70%|Kalikan pembilang dan penyebut dengan 5: 7/20 = 35/100, berarti 35 persen.
+sulit|Berapakah nilai mutlak dari (3 − 11) ditambah nilai mutlak dari −4?|12|−12|4|8|16|Nilai mutlak menyatakan jarak dari nol. 3 − 11 = −8 sehingga nilai mutlaknya 8, dan nilai mutlak −4 adalah 4. Jumlah 12.
+sedang|Dalam suatu pecahan, penyebutnya 5 lebih besar daripada pembilang. Nilainya 2/3. Berapa jumlah pembilang dan penyebut terkecil yang memenuhi selisih tersebut?|25|10|15|20|35|Misal pembilang n, penyebut n + 5. Dari n/(n+5) = 2/3 diperoleh 3n = 2n + 10, jadi n = 10 dan penyebut 15. Jumlahnya 25.
+sulit|Tentukan bilangan bulat terbesar yang memenuhi 4x − 7 < 18.|6|5|7|8|4|Tambah 7: 4x < 25. Bagi 4: x < 6,25. Bilangan bulat terbesar di bawah 6,25 adalah 6.
+sedang|Jika 5a = 3b dan b = 20, berapa nilai a + b?|32|12|25|28|53|Substitusi b = 20, maka 5a = 60 dan a = 12. Jumlah a + b = 12 + 20 = 32.
+# Deret angka
+sedang|Deret 1, 4, 9, 16, 25, ... Suku selanjutnya?|36|30|32|35|49|Suku-suku adalah kuadrat bilangan 1 sampai 5. Berikutnya kuadrat 6 = 36. Cara lain: selisih 3, 5, 7, 9, lalu 11.
+sedang|Deret 2, 3, 5, 7, 11, 13, ... Suku selanjutnya?|17|14|15|16|19|Pola adalah bilangan prima berurutan. Bilangan 14, 15, dan 16 mempunyai pembagi selain 1 dan dirinya; 17 prima.
+sulit|Deret 4, 7, 11, 18, 29, ... Suku selanjutnya?|47|40|42|45|58|Mulai suku ketiga, setiap suku adalah jumlah dua sebelumnya: 4+7=11, 7+11=18, 11+18=29. Maka 18+29=47.
+sedang|Deret 20, 3, 17, 6, 14, 9, ... Suku berikutnya?|11|12|15|10|13|Pisahkan posisi ganjil dan genap. Posisi ganjil 20,17,14 berkurang 3; genap 3,6,9 bertambah 3. Suku ke-7 adalah posisi ganjil berikutnya, 11.
+sulit|Deret 1, 2, 6, 24, 120, ... Suku berikutnya?|720|240|360|600|840|Pengali berturut-turut 2,3,4,5. Pola faktorial melanjutkan dengan ×6, sehingga 120 × 6 = 720.
+sedang|Deret 81, 27, 9, 3, ... Suku berikutnya?|1|0|2|6|9|Setiap suku dibagi 3. Setelah 3, suku selanjutnya 3 ÷ 3 = 1.
+sulit|Deret 2, 6, 4, 12, 10, 30, ... Suku berikutnya?|28|20|27|32|90|Dua operasi bergantian: kali 3, kemudian kurang 2. 2×3=6, 6−2=4, 4×3=12, 12−2=10, 10×3=30. Berikutnya 30−2=28.
+sulit|Deret 7, 10, 16, 25, 37, ... Suku selanjutnya?|52|49|50|51|55|Selisihnya 3,6,9,12, bertambah 3 pada tiap langkah. Selisih berikutnya 15; 37 + 15 = 52.
+sedang|Deret 2, 4, 3, 9, 4, 16, 5, ... Suku berikutnya?|25|20|24|30|36|Deret berbentuk pasangan n dan n²: (2,4),(3,9),(4,16),(5,?). Jadi pasangan 5² = 25.
+sulit|Deret 100, 99, 95, 86, 70, ... Suku berikutnya?|45|44|50|54|61|Pengurangan berturut-turut 1,4,9,16 = 1² hingga 4². Berikutnya kurangi 5² = 25, sehingga 70 − 25 = 45.
+# Soal cerita
+sedang|Sebuah barang naik harga 20% lalu turun 20% dari harga baru. Jika harga awal Rp250.000, berapa harga akhir?|Rp240.000|Rp250.000|Rp230.000|Rp260.000|Rp200.000|Kenaikan menghasilkan 250.000 × 1,2 = 300.000. Penurunan dihitung dari harga baru: 300.000 × 0,8 = 240.000. Persentase tidak saling meniadakan karena basis berbeda.
+sedang|Dari 300 berkas, 12% tidak lengkap. Separuh berkas tidak lengkap diperbaiki. Berapa berkas lengkap sekarang?|282|264|270|288|294|Awalnya tidak lengkap 300 × 12% = 36, lengkap 264. Sebanyak 18 telah diperbaiki, jadi 264 + 18 = 282.
+sedang|Tiga paket beratnya 2,5 kg, 750 gram, dan 1,2 kg. Berapa berat total dalam gram?|4.450|3.450|4.250|4.750|5.200|Ubah semua ke gram: 2.500 + 750 + 1.200 = 4.450 gram. Satuan harus disamakan sebelum dijumlahkan.
+sulit|Pipa A mengisi tangki dalam 6 jam, B dalam 12 jam. Jika keduanya bekerja bersamaan dari kosong, berapa lama tangki penuh?|4 jam|3 jam|5 jam|6 jam|9 jam|Laju A = 1/6 tangki/jam, B = 1/12. Total = 3/12 = 1/4 tangki/jam, maka butuh 4 jam untuk satu tangki.
+sedang|Satu pegawai menyelesaikan tugas 8 hari. Dua pegawai lain masing-masing memiliki produktivitas dua kali pegawai pertama. Jika ketiganya bekerja bersama, berapa hari diperlukan?|1,6|2|2,67|3|4|Laju pertama 1/8 tugas/hari, masing-masing lainnya 2/8. Total 5/8 tugas/hari. Waktu = 1 ÷ (5/8) = 8/5 = 1,6 hari.
+sedang|Sebuah kendaraan pergi 120 km dengan kecepatan 60 km/jam dan kembali pada rute sama dengan 40 km/jam. Berapakah kecepatan rata-rata perjalanan pulang-pergi?|48 km/jam|50 km/jam|45 km/jam|52 km/jam|55 km/jam|Waktu pergi 2 jam dan pulang 3 jam. Total jarak 240 km dalam 5 jam, yaitu 48 km/jam. Rata-rata biasa 60 dan 40 tidak tepat karena waktunya berbeda.
+sedang|Kereta berangkat 08.35 dan tiba 11.20, termasuk berhenti 25 menit. Berapa menit kereta benar-benar bergerak?|140|145|150|155|165|Dari 08.35 ke 11.20 adalah 2 jam 45 menit = 165 menit. Kurangi waktu berhenti 25 menit menjadi 140 menit.
+sedang|Peta berskala 1:250.000 menunjukkan jarak 6 cm. Berapa jarak sebenarnya?|15 km|1,5 km|6 km|12 km|150 km|Jarak nyata 6 × 250.000 = 1.500.000 cm. Karena 100.000 cm = 1 km, hasilnya 15 km.
+sedang|Sebuah ruang berbentuk persegi panjang 8 m × 6 m akan dipasang ubin persegi 40 cm tanpa potongan. Berapa ubin diperlukan?|300|120|240|320|480|Ubah ukuran ruang menjadi 800 cm × 600 cm. Sepanjang sisi terdapat 20 dan 15 ubin. Total 20 × 15 = 300, sesuai luas 48 m² ÷ 0,16 m².
+sulit|Akuarium 60 cm × 40 cm × 50 cm terisi 3/4 volumenya. Berapa liter air di dalamnya?|90 L|60 L|75 L|100 L|120 L|Volume penuh 60 × 40 × 50 = 120.000 cm³ = 120 L. Isi 3/4 × 120 = 90 L.
+sedang|Sebuah kebun berbentuk segitiga dengan alas 18 m dan tinggi 14 m. Berapa luasnya?|126 m²|63 m²|112 m²|252 m²|288 m²|Rumus luas segitiga = 1/2 × alas × tinggi. Jadi 1/2 × 18 × 14 = 126 m², bukan perkalian penuh kedua ukuran.
+sedang|Sebuah roda memiliki keliling 2 meter. Agar menempuh 1,5 km tanpa selip, berapa putaran diperlukan?|750|150|300|1.500|3.000|1,5 km = 1.500 m. Satu putaran menempuh 2 m, sehingga 1.500 ÷ 2 = 750 putaran.
+sulit|Rata-rata nilai kelas A (20 orang) 80 dan kelas B (30 orang) 70. Berapa rata-rata gabungan?|74|75|72|76|78|Jumlah nilai A = 1.600, B = 2.100. Jumlah keseluruhan 3.700 untuk 50 orang, sehingga 74. Gunakan rata-rata tertimbang, bukan (80+70)/2.
+sedang|Data waktu pelayanan (menit): 4, 12, 8, 5, 10, 7, 9. Berapa median?|8|7|9|10|12|Urutkan: 4,5,7,8,9,10,12. Ada tujuh data, median berada pada urutan keempat, yaitu 8.
+sedang|Dalam daftar 3, 5, 5, 8, 9, 9, 9, 11, berapa selisih modus dan median?|0,5|1|1,5|2|3|Modus = 9 (muncul 3 kali). Median delapan data = (data ke-4 + ke-5)/2 = (8+9)/2 = 8,5. Selisih 9−8,5=0,5.
+sulit|Dua kelompok memiliki total 84 peserta. Kelompok pertama empat kali kelompok kedua dikurangi 6. Berapakah jumlah kelompok pertama?|66|60|62|68|72|Misalkan kelompok kedua x, pertama 4x−6. Jumlah 5x−6=84 → 5x=90 → x=18. Pertama 72−6=66.
+sedang|Usia kakak saat ini tiga kali usia adik. Enam tahun lagi usia kakak dua kali usia adik. Berapa usia adik sekarang?|6|3|4|9|12|Misal adik x, kakak 3x. Enam tahun lagi: 3x+6 = 2(x+6) ⇒ x = 6. Kakak kini 18; kelak 24 dan 12.
+sulit|Uang Rp600.000 dibagi kepada tiga unit. Unit A menerima dua kali B, dan C menerima Rp60.000 lebih banyak daripada B. Berapa bagian C?|Rp195.000|Rp135.000|Rp180.000|Rp210.000|Rp270.000|Misal B=x, A=2x, C=x+60.000. Jumlah 4x+60.000=600.000 → x=135.000; C=195.000.
+sedang|Sebuah kas awal Rp1.200.000 digunakan untuk pengeluaran 35%, lalu menerima pemasukan Rp150.000. Berapa saldo akhir?|Rp930.000|Rp780.000|Rp850.000|Rp1.050.000|Rp1.350.000|Pengeluaran = 0,35×1.200.000=420.000. Sisa 780.000; ditambah pemasukan 150.000 menjadi 930.000.
+sedang|Untuk 8 porsi diperlukan 600 gram bahan. Jika tersedia 1.050 gram, berapa porsi dengan takaran sama?|14|12|16|18|20|Takaran satu porsi 600÷8=75 gram. Banyak porsi 1.050÷75=14.
+sulit|Campuran larutan 2 liter berkadar 30% dicampur dengan 3 liter berkadar 10%. Berapakah kadar campuran?|18%|16%|20%|22%|24%|Zat terlarut = 2×0,30 + 3×0,10 = 0,9 liter. Volume total 5 liter, kadar 0,9/5 = 0,18 atau 18%.
+sedang|Sebuah barang dibeli Rp180.000 lalu dijual Rp153.000. Berapa persentase kerugian berdasarkan harga beli?|15%|10%|12%|18%|27%|Rugi 180.000−153.000=27.000. Persentase rugi 27.000÷180.000×100%=15%.
+sulit|Dari 200 anggota, 120 mengikuti olahraga dan 90 musik. Jika 40 mengikuti keduanya, berapa yang tidak mengikuti keduanya maupun salah satunya?|30|10|20|40|50|Gunakan inklusi-eksklusi: minimal satu kegiatan = 120+90−40=170. Tidak satu pun = 200−170=30.
+sedang|Sebuah kotak berisi 5 bola merah, 3 biru, 2 putih. Jika satu bola diambil acak, peluang bukan merah adalah ...|1/2|1/5|3/10|2/5|7/10|Total 10 bola. Bukan merah = 3+2=5. Peluang 5/10=1/2.
+sulit|Dua koin seimbang dilempar bersama. Berapa peluang tepat satu sisi gambar muncul?|1/2|1/4|1/3|2/3|3/4|Ada empat keluaran sama mungkin: GG, GA, AG, AA. Tepat satu gambar pada GA dan AG, yaitu 2/4=1/2.
+sedang|Berapa banyak cara memilih satu kemeja dari 4, satu celana dari 3, dan satu sepatu dari 2 pilihan?|24|9|12|18|36|Setiap pilihan kemeja dapat digabung dengan 3 celana dan 2 sepatu. Aturan perkalian: 4×3×2=24.
+sulit|Empat orang berbeda duduk berderet, dan dua orang tertentu harus berdampingan. Berapa kemungkinan susunan?|12|6|8|16|24|Anggap pasangan sebagai satu blok. Ada tiga objek yang dapat diurutkan 3!=6 cara. Pasangan dalam blok bisa bertukar 2 cara, total 6×2=12.
+sedang|Harga 3 pulpen dan 2 buku Rp31.000. Harga satu pulpen Rp5.000. Berapa harga satu buku?|Rp8.000|Rp5.000|Rp7.000|Rp10.000|Rp16.000|Tiga pulpen bernilai 15.000. Sisa untuk 2 buku 31.000−15.000=16.000, sehingga satu buku Rp8.000.
+sulit|Mesin menghasilkan 240 barang. Sebanyak 5% cacat dan 1/4 dari barang cacat dapat diperbaiki. Berapa barang akhir layak?|231|228|230|234|237|Barang cacat 5%×240=12; yang diperbaiki 12/4=3. Barang tak layak tersisa 9, maka 240−9=231.
+sedang|Sebuah acara dimulai dengan 180 kursi, 2/3 terisi. Kemudian 15 orang pergi dan 9 datang. Berapa kursi kosong?|66|60|62|69|75|Awalnya terisi 120; setelah perubahan terisi 120−15+9=114. Kursi kosong 180−114=66.
+sulit|Sebuah printer mencetak 20 halaman/menit, tetapi setiap 100 halaman perlu berhenti 1 menit untuk mengisi kertas, kecuali setelah pekerjaan selesai. Waktu untuk 350 halaman?|20,5 menit|17,5 menit|19,5 menit|21,5 menit|22,5 menit|Cetak aktif 350÷20=17,5 menit. Berhenti setelah halaman 100,200,300 (3 kali), jadi 20,5 menit.
+sedang|Pekerjaan harus diselesaikan 240 unit dalam 5 hari. Tiga hari pertama selesai 120 unit. Berapa target rata-rata dua hari tersisa?|60 unit/hari|40 unit/hari|48 unit/hari|50 unit/hari|80 unit/hari|Sisa 240−120=120 unit; dibagi dua hari, perlu 60 unit per hari, lebih tinggi daripada rata-rata tiga hari pertama.
+sedang|Tiga lonceng berbunyi tiap 6, 8, dan 10 menit. Jika berbunyi bersamaan pukul 09.00, kapan bersamaan berikutnya?|11.00|09.24|09.40|10.00|10.20|Cari KPK(6,8,10)=2³×3×5=120 menit. Dua jam setelah 09.00 adalah 11.00.
+sulit|Sebuah deposito latihan tanpa bunga majemuk menghasilkan bunga sederhana 6% per tahun dari modal Rp5.000.000 selama 8 bulan. Berapa bunga?|Rp200.000|Rp120.000|Rp240.000|Rp300.000|Rp400.000|Bunga sederhana = pokok × suku bunga tahunan × waktu dalam tahun = 5.000.000×0,06×8/12=200.000.
+sedang|Dari 450 formulir, 2/5 sudah diperiksa pagi hari dan 1/3 dari sisanya diperiksa siang. Berapa belum diperiksa?|180|150|200|210|270|Pagi 180, sisa 270. Siang 1/3×270=90. Belum diperiksa 270−90=180.
+# Perbandingan kuantitatif
+sedang|P = luas persegi sisi 12 cm. Q = luas persegi panjang 18 cm × 8 cm. Hubungan P dan Q?|P = Q|P > Q|P < Q|P = 2Q|Q = 2P|P = 12² = 144 cm², Q = 18×8=144 cm². Luas sama walau bentuk berbeda.
+sedang|P adalah 25% dari 80; Q adalah 40% dari 60. Hubungan yang benar?|P < Q|P > Q|P = Q|P = 2Q|Q = 2P|P=0,25×80=20 dan Q=0,4×60=24. Karena 20 lebih kecil dari 24, P<Q.
+sulit|x adalah bilangan negatif. P = x²; Q = x³. Hubungan yang pasti benar?|P > Q|P = Q|P < Q|P = 0|Q > 0|Pangkat genap dari bilangan negatif menjadi positif, sedangkan pangkat ganjil tetap negatif. Jadi x² > x³ untuk setiap x negatif.
+sedang|P = 5/8, Q = 2/3. Manakah hubungan yang benar?|P < Q|P > Q|P = Q|P = 2Q|Q = 2P|Samakan penyebut 24: P=15/24, Q=16/24. Maka P lebih kecil.
+sulit|P adalah jumlah 10 bilangan asli pertama; Q adalah jumlah 5 bilangan genap positif pertama. Hubungan yang benar?|P > Q|P < Q|P = Q|P = 2Q|Q = 2P|P=10×11/2=55. Q=2+4+6+8+10=30. P>Q; P bukan dua kali Q.
+sedang|P = 2 jam 15 menit dalam menit; Q = 8.100 detik dalam menit. Hubungan yang tepat?|P = Q|P > Q|P < Q|P = 2Q|Q = 2P|P=120+15=135 menit; Q=8.100÷60=135 menit. Jadi keduanya sama.
+sulit|Diketahui a > b > 0. P = 1/a dan Q = 1/b. Hubungan yang pasti?|P < Q|P > Q|P = Q|P = 0|Q < 0|Untuk bilangan positif, membalik bilangan membalik urutan: penyebut lebih besar menghasilkan pecahan lebih kecil. Maka 1/a < 1/b.
+sedang|P adalah rata-rata dari 7 dan 13; Q adalah median dari 5, 10, 20. Hubungan yang benar?|P = Q|P > Q|P < Q|P = 2Q|Q = 2P|Rata-rata 7 dan 13 adalah 20/2=10. Median dari tiga data terurut adalah data kedua, 10. P=Q.
+sulit|P = luas lingkaran jari-jari 7 cm; Q = luas lingkaran berdiameter 14 cm. Hubungan?|P = Q|P > Q|P < Q|P = 4Q|Q = 4P|Diameter 14 cm berarti jari-jari 7 cm. Kedua lingkaran memiliki radius sama, sehingga luasnya sama.
+sulit|P = 3² + 4²; Q = (3+4)². Manakah hubungan yang benar?|P < Q|P > Q|P = Q|P = 0|Q = 2P|P=9+16=25; Q=7²=49. Kuadrat penjumlahan mengandung suku silang 2×3×4=24. Jadi P<Q.

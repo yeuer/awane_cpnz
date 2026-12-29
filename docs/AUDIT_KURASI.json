@@ -1,0 +1,248 @@
+{
+  "reject": {
+    "topik tidak teridentifikasi/di luar kisi-kisi": 1165,
+    "format, konteks, atau kunci bermasalah": 65,
+    "duplikat identik/rujukan": 391,
+    "duplikat teks mirip": 30
+  },
+  "fuzzy": [
+    [
+      "8 SIMULASI CPNS 2024.pdf – no. 12",
+      "3 SIMULASI CPNS 2024.pdf – no. 17",
+      0.832
+    ],
+    [
+      "2 SIMULASI CPNS 2024.pdf – no. 49",
+      "3 SIMULASI CPNS 2024.pdf – no. 36",
+      0.859
+    ],
+    [
+      "7 SIMULASI CPNS 2024.pdf – no. 25",
+      "2 SIMULASI CPNS 2024.pdf – no. 4",
+      0.849
+    ],
+    [
+      "8 SIMULASI CPNS 2024.pdf – no. 8",
+      "4 SIMULASI CPNS 2024.pdf – no. 7",
+      0.87
+    ],
+    [
+      "1 SIMULASI CPNS 2024.pdf – no. 26",
+      "6 SIMULASI CPNS 2024.pdf – no. 6",
+      0.84
+    ],
+    [
+      "cpnz_BANK SOAL + PEMBAHASAN HOTS SKD CPNS.pdf – ARITMETIKA SOSIAL no. 47",
+      "cpnz_BANK SOAL + PEMBAHASAN HOTS SKD CPNS.pdf – ARITMETIKA SOSIAL no. 43",
+      0.953
+    ],
+    [
+      "LATIHAN TKP [DAY 27].pdf – no. 10",
+      "LATIHAN TKP [DAY 60].pdf – no. 28",
+      0.982
+    ],
+    [
+      "LATIHAN TKP [DAY 26].pdf – no. 2",
+      "LATIHAN TKP [DAY 33].pdf – no. 2",
+      0.954
+    ],
+    [
+      "LATIHAN TKP [DAY 26].pdf – no. 15",
+      "LATIHAN TKP [DAY 27].pdf – no. 34",
+      0.979
+    ],
+    [
+      "LATIHAN TKP [DAY 2].pdf – no. 17",
+      "LATIHAN TKP [DAY 47].pdf – no. 27",
+      0.898
+    ],
+    [
+      "Soal TIU 14 - Atma.pdf – no. 1",
+      "E-Book Modul Mentoring CPNS 2024.pdf – bagian hlm. 57, no. 3",
+      0.97
+    ],
+    [
+      "LATIHAN TKP [DAY 51].pdf – no. 82",
+      "LATIHAN TKP [DAY 53].pdf – no. 82",
+      0.918
+    ],
+    [
+      "LATIHAN TKP [DAY 51].pdf – no. 98",
+      "LATIHAN TKP [DAY 53].pdf – no. 98",
+      0.882
+    ],
+    [
+      "LATIHAN TKP [DAY 53].pdf – no. 87",
+      "LATIHAN TKP [DAY 22].pdf – no. 11",
+      0.868
+    ],
+    [
+      "LATIHAN TKP [DAY 27].pdf – no. 18",
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 87",
+      0.988
+    ],
+    [
+      "LATIHAN TKP [DAY 47].pdf – no. 24",
+      "LATIHAN TKP [DAY 41].pdf – no. 19",
+      0.875
+    ],
+    [
+      "LATIHAN TKP [DAY 51].pdf – no. 69",
+      "LATIHAN TKP [DAY 53].pdf – no. 69",
+      0.883
+    ],
+    [
+      "LATIHAN TKP [DAY 51].pdf – no. 104",
+      "LATIHAN TKP [DAY 53].pdf – no. 104",
+      0.948
+    ],
+    [
+      "LATIHAN TKP [DAY 2].pdf – no. 5",
+      "LATIHAN TKP [DAY 47].pdf – no. 20",
+      0.862
+    ],
+    [
+      "LATIHAN TKP [DAY 51].pdf – no. 85",
+      "LATIHAN TKP [DAY 53].pdf – no. 85",
+      0.877
+    ],
+    [
+      "LATIHAN TKP [DAY 50].pdf – no. 88",
+      "LATIHAN TKP [DAY 27].pdf – no. 11",
+      0.997
+    ],
+    [
+      "LATIHAN TKP [DAY 50].pdf – no. 72",
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 81",
+      0.876
+    ],
+    [
+      "LATIHAN TKP [DAY 26].pdf – no. 3",
+      "LATIHAN TKP [DAY 27].pdf – no. 31",
+      0.956
+    ],
+    [
+      "LATIHAN TKP [DAY 2].pdf – no. 19",
+      "LATIHAN TKP [DAY 47].pdf – no. 29",
+      0.912
+    ],
+    [
+      "LATIHAN TKP [DAY 22].pdf – no. 1",
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 80",
+      0.923
+    ],
+    [
+      "LATIHAN TKP [DAY 27].pdf – no. 26",
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 78",
+      0.986
+    ],
+    [
+      "LATIHAN TKP [DAY 27].pdf – no. 16",
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 85",
+      0.99
+    ],
+    [
+      "LATIHAN TKP [DAY 41].pdf – no. 18",
+      "LATIHAN TKP [DAY 47].pdf – no. 23",
+      0.975
+    ],
+    [
+      "TRYOUT CAT SKD CPNSONLINE KE-01 TRIAL.pdf – no. 70",
+      "LATIHAN TKP [DAY 53].pdf – no. 94",
+      0.921
+    ],
+    [
+      "SOAL SKD dan JAWABAN 2020-2021.pdf – TWK no. 367",
+      "1 SIMULASI CPNS 2024.pdf – no. 28",
+      0.866
+    ]
+  ],
+  "parsed_candidates": 2891,
+  "classified": 1661,
+  "final_filter": {
+    "TIU tidak terverifikasi/kunci salah/konteks kurang": 192,
+    "kunci TIU diperbaiki": 42,
+    "TIU jawaban benar tidak ada": 2,
+    "artefak ekstraksi": 6
+  },
+  "count": {
+    "TWK": 644,
+    "TKP": 484,
+    "TIU": 265
+  },
+  "origin": {
+    "lampiran": 1327,
+    "manual": 66
+  },
+  "final_count": {
+    "TWK": 634,
+    "TKP": 484,
+    "TIU": 264
+  },
+  "final_origin": {
+    "lampiran": 1316,
+    "manual": 66
+  },
+  "last_dedup": [
+    {
+      "removed": "6 SIMULASI CPNS 2024.pdf – no. 29",
+      "kept": "5 SIMULASI CPNS 2024.pdf – no. 6",
+      "similarity": 0.763
+    },
+    {
+      "removed": "4 SIMULASI CPNS 2024.pdf – no. 7",
+      "kept": "3 SIMULASI CPNS 2024.pdf – no. 30",
+      "similarity": 0.673
+    },
+    {
+      "removed": "5 SIMULASI CPNS 2024.pdf – no. 2",
+      "kept": "3 SIMULASI CPNS 2024.pdf – no. 3",
+      "similarity": 0.671
+    },
+    {
+      "removed": "1 SIMULASI CPNS 2024.pdf – no. 24",
+      "kept": "8 SIMULASI CPNS 2024.pdf – no. 22",
+      "similarity": 0.716
+    },
+    {
+      "removed": "6 SIMULASI CPNS 2024.pdf – no. 23",
+      "kept": "4 SIMULASI CPNS 2024.pdf – no. 30",
+      "similarity": 0.772
+    },
+    {
+      "removed": "6 SIMULASI CPNS 2024.pdf – no. 21",
+      "kept": "4 SIMULASI CPNS 2024.pdf – no. 13",
+      "similarity": 0.777
+    },
+    {
+      "removed": "9 SIMULASI CPNS 2024.pdf – no. 13",
+      "kept": "4 SIMULASI CPNS 2024.pdf – no. 13",
+      "similarity": 0.766
+    },
+    {
+      "removed": "8 SIMULASI CPNS 2024.pdf – no. 1",
+      "kept": "1 SIMULASI CPNS 2024.pdf – no. 25",
+      "similarity": 0.677
+    },
+    {
+      "removed": "SOAL SKD dan JAWABAN 2020-2021.pdf – TWK no. 320",
+      "kept": "8 SIMULASI CPNS 2024.pdf – no. 22",
+      "similarity": 0.734
+    },
+    {
+      "removed": "SOAL SKD dan JAWABAN 2020-2021.pdf – TWK no. 128",
+      "kept": "1 SIMULASI CPNS 2024.pdf – no. 15",
+      "similarity": 0.762
+    }
+  ],
+  "documents": {
+    "raw_pdf_files": 273,
+    "byte_unique_pdfs": 223,
+    "pages_unique": 16142,
+    "low_text_pdfs": 85,
+    "pages_low_text_pdfs": 10111,
+    "detected_ABCDE_sequences": 10965,
+    "documents_with_sequences": 124
+  },
+  "notes": "Counts of detected sequences are not complete question counts. Duplicate files removed by binary hash. Extracted candidates from different pipelines include overlapping sets. Exclusion counters count candidate records, not distinct source questions. Semantic duplicates and unverified keys may remain. Scanned sources are not exhaustively OCRed."
+}

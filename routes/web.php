@@ -1,0 +1,55 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{AuthController,DashboardController,ExamController,AdminController};
+Route::redirect('/','/dashboard');
+Route::middleware('guest')->group(function(){
+ Route::get('/login',[AuthController::class,'loginForm'])->name('login');
+ Route::post('/login',[AuthController::class,'login'])->middleware('throttle:8,1,cpnz1');
+ Route::get('/register',[AuthController::class,'registerForm'])->name('register');
+ Route::post('/register',[AuthController::class,'register'])->middleware('throttle:6,1,cpnz2');
+ Route::get('/auth/google',[AuthController::class,'google'])->name('google')->middleware('throttle:15,1,cpnz3');
+ Route::get('/auth/google/callback',[AuthController::class,'googleCallback'])->middleware('throttle:15,1,cpnz4');
+});
+Route::middleware(['auth','active'])->group(function(){
+ Route::post('/logout',[AuthController::class,'logout'])->name('logout');
+ Route::get('/profile',[AuthController::class,'profile'])->name('profile');
+ Route::post('/profile',[AuthController::class,'updateProfile'])->middleware('throttle:10,1,cpnz5');
+ Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
+ Route::get('/practice',[ExamController::class,'practice'])->name('practice');
+ Route::post('/practice',[ExamController::class,'startPractice'])->name('practice.start')->middleware('throttle:10,1,cpnz6');
+ Route::get('/cat',[ExamController::class,'cat'])->name('cat');
+ Route::post('/cat/{config}',[ExamController::class,'startCat'])->name('cat.start')->middleware('throttle:10,1,cpnz7');
+ Route::get('/exam/{attempt}',[ExamController::class,'show'])->name('exam.show');
+ Route::post('/exam/{attempt}/answer',[ExamController::class,'answer'])->name('exam.answer')->middleware('throttle:360,1,cpnz8');
+ Route::get('/exam/{attempt}/status',[ExamController::class,'status'])->name('exam.status')->middleware('throttle:120,1,cpnz9');
+ Route::post('/exam/{attempt}/finish',[ExamController::class,'finish'])->name('exam.finish')->middleware('throttle:15,1,cpnz10');
+ Route::get('/exam/{attempt}/result',[ExamController::class,'result'])->name('exam.result');
+ Route::post('/exam/{attempt}/favorite/{question}',[ExamController::class,'favorite'])->name('exam.favorite');
+ Route::get('/exam/{attempt}/image/{question}',[ExamController::class,'image'])->name('exam.image');
+ Route::get('/history',[ExamController::class,'history'])->name('history');
+ Route::get('/collection/{source}',[ExamController::class,'collection'])->name('collection');
+ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function(){
+  Route::get('/',[AdminController::class,'dashboard'])->name('dashboard');
+  Route::get('/questions',[AdminController::class,'questions'])->name('questions');
+  Route::get('/questions/create',[AdminController::class,'questionForm'])->name('questions.create');
+  Route::post('/questions',[AdminController::class,'saveQuestion'])->name('questions.save');
+  Route::get('/questions/import',[AdminController::class,'importForm'])->name('import');
+  Route::post('/questions/import',[AdminController::class,'import'])->middleware('throttle:6,1,cpnz11');
+  Route::get('/questions/template',[AdminController::class,'template'])->name('template');
+  Route::get('/questions/{question}/edit',[AdminController::class,'questionForm'])->name('questions.edit');
+  Route::post('/questions/{question}',[AdminController::class,'saveQuestion'])->name('questions.update');
+  Route::delete('/questions/{question}',[AdminController::class,'deleteQuestion'])->name('questions.delete');
+  Route::get('/questions/{question}/image',[AdminController::class,'questionImage'])->name('questions.image');
+  Route::get('/taxonomy',[AdminController::class,'taxonomy'])->name('taxonomy');
+  Route::post('/category/{category?}',[AdminController::class,'saveCategory'])->name('category.save');
+  Route::post('/topic/{topic?}',[AdminController::class,'saveTopic'])->name('topic.save');
+  Route::get('/configs',[AdminController::class,'configs'])->name('configs');
+  Route::post('/configs/{config?}',[AdminController::class,'saveConfig'])->name('configs.save');
+  Route::get('/users',[AdminController::class,'users'])->name('users');
+  Route::post('/users/{user}',[AdminController::class,'saveUser'])->name('users.save');
+  Route::get('/attempts',[AdminController::class,'attempts'])->name('attempts');
+  Route::get('/attempts/{attempt}',[ExamController::class,'audit'])->name('attempts.audit');
+  Route::get('/settings',[AdminController::class,'settings'])->name('settings');
+  Route::post('/settings',[AdminController::class,'saveSettings']);
+ });
+});
