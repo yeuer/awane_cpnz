@@ -19,16 +19,32 @@ class ExamController {
         $questions=$attempt->questions()->with('answer')->get()->map(function($q)use($attempt){
             $s=$q->snapshot;$selected=$q->answer?->selected;
             // Strict allowlist: no correct, weight, explanation, or rules during CAT or practice exam.
-            return ['id'=>$q->id,'position'=>$q->position,'category'=>$s['category'],'body'=>$s['body'],'image'=>$s['image_path']?route('exam.image',[$attempt,$q]):null,'options'=>array_map(fn($o)=>['label'=>$o['label'],'body'=>$o['body']],$s['options']),'selected'=>$selected,'doubtful'=>$q->answer?->doubtful??false,'feedback'=>$attempt->mode==='learn'&&$selected?$this->service->feedback($q,$selected,$attempt->rules):null];
+            return ['id'=>$q->id,'position'=>$q->position,'category'=>$s['category'],'body'=>$s['body'],'image'=>$s['image_path']?route('exam.image',[$attempt,$q],false):null,'options'=>array_map(fn($o)=>['label'=>$o['label'],'body'=>$o['body']],$s['options']),'selected'=>$selected,'doubtful'=>$q->answer?->doubtful??false,'feedback'=>$attempt->mode==='learn'&&$selected?$this->service->feedback($q,$selected,$attempt->rules):null];
         });
         return response()->view('exam.show',compact('attempt','questions'))->header('Cache-Control','no-store');
     }
+    private function batchInput(Request $r,bool $compare): array {
+        $rules=['answers'=>'present|array|max:600','answers.*.question_id'=>'required|integer|min:1|distinct',
+            'answers.*.selected'=>'present|nullable|in:A,B,C,D,E','answers.*.doubtful'=>'required|boolean'];
+        if($compare){
+            $rules['answers.*.expected_selected']='present|nullable|in:A,B,C,D,E';
+            $rules['answers.*.expected_doubtful']='required|boolean';
+        }
+        return $r->validate($rules)['answers'];
+    }
     public function answer(Request $r,ExamAttempt $attempt){
-        Gate::authorize('update',$attempt);$d=$r->validate(['question_id'=>'required|integer','selected'=>'nullable|in:A,B,C,D,E','doubtful'=>'required|boolean']);
+        Gate::authorize('update',$attempt);
+        if($r->has('answers'))return response()->json($this->service->answerBatch($attempt,$this->batchInput($r,true)))->header('Cache-Control','no-store');
+        // Retain the existing single-answer API for older cached clients.
+        $d=$r->validate(['question_id'=>'required|integer','selected'=>'nullable|in:A,B,C,D,E','doubtful'=>'required|boolean']);
         return response()->json($this->service->answer($attempt,$d['question_id'],$d['selected']??null,(bool)$d['doubtful']));
     }
-    public function status(ExamAttempt $attempt){Gate::authorize('view',$attempt);$a=$this->service->sync($attempt);return response()->json(['finished'=>$a->status==='finished','remaining'=>$a->expires_at?max(0,$a->expires_at->timestamp-now()->timestamp):null])->header('Cache-Control','no-store');}
-    public function finish(ExamAttempt $attempt){Gate::authorize('update',$attempt);$this->service->finish($attempt);return redirect()->route('exam.result',$attempt);}
+    public function status(ExamAttempt $attempt){Gate::authorize('view',$attempt);$a=$this->service->sync($attempt);return response()->json($this->service->statusPayload($a))->header('Cache-Control','no-store');}
+    public function finish(Request $r,ExamAttempt $attempt){
+        Gate::authorize('update',$attempt);
+        $a=$this->service->finish($attempt,$r->has('answers')?$this->batchInput($r,false):[]);
+        return $r->expectsJson()?response()->json($this->service->statusPayload($a))->header('Cache-Control','no-store'):redirect()->route('exam.result',$attempt);
+    }
     public function result(ExamAttempt $attempt){Gate::authorize('view',$attempt);return $this->renderResult($attempt);}
     public function audit(ExamAttempt $attempt){Gate::authorize('audit',$attempt);return $this->renderResult($attempt,true);}
     private function renderResult(ExamAttempt $attempt,bool $audit=false){

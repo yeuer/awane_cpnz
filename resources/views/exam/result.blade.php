@@ -1,11 +1,15 @@
 @extends('layout')
 @section('title','Hasil ujian')
-@push('head')<script defer src="{{ asset('build/result.js') }}"></script>@endpush
+@push('head')<script defer src="{{ asset('build/result.js').'?v=9.0.1' }}"></script>@endpush
 @section('content')
 @php
     $r=$attempt->result;
 @endphp
 <div class="split"><div><h1>{{ $attempt->title }} — Hasil</h1><p class="muted">{{ $attempt->user->name }} · {{ $attempt->finished_at->format('d M Y H:i') }}</p></div><a class="btn secondary" href="{{ $audit?route('admin.attempts'):route('history') }}">Kembali</a></div>
+@if(!$audit)
+<div id="result-sync-warning" class="notice error" role="status" hidden data-user="{{ auth()->id() }}" data-attempt="{{ $attempt->id }}"></div>
+<script type="application/json" id="result-saved-answers">{!! json_encode($questions->map(fn($q)=>['question_id'=>$q->id,'selected'=>$q->answer?->selected,'doubtful'=>(bool)($q->answer?->doubtful??false)])->values()->all(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR) !!}</script>
+@endif
 <div class="hero result-hero"><div><span class="eyebrow">NILAI TOTAL</span><h1>{{ $r['total'] }} <small>/ {{ $r['max'] }}</small></h1><p>{{ $r['percentage'] }}% dari nilai maksimum · {{ gmdate('H:i:s',$r['duration_seconds']) }}</p>@if($r['passed']!==null)<span class="result-pill">{{ $r['passed']?'Memenuhi passing grade paket':'Belum memenuhi passing grade paket' }}</span>@endif</div><div class="result-ring">{{ $r['percentage'] }}%</div></div>
 <div class="metrics three">@foreach($r['scores'] as $code=>$score)<x-metric :label="$code" :value="$score.' / '.$r['maxes'][$code]" :note="$attempt->kind==='cat'?'Passing grade '.$attempt->rules[$code]['passing']:null"/>@endforeach</div>
 <div class="metrics three"><x-metric label="Jawaban terbaik / benar" :value="$r['correct']"/><x-metric label="Salah / kurang optimal" :value="$r['wrong']"/><x-metric label="Tidak dijawab" :value="$r['blank']"/></div>

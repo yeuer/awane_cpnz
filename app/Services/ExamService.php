@@ -21,7 +21,7 @@ class ExamService {
     public function startCat(User $user,ExamConfig $config): ExamAttempt {
         return DB::transaction(function()use($user,$config){
             User::whereKey($user->id)->lockForUpdate()->firstOrFail();
-            $config=ExamConfig::whereKey($config->id)->where('active',true)->lockForUpdate()->firstOrFail();
+            $config=ExamConfig::whereKey($config->id)->where('active',true)->firstOrFail();
             if($existing=$this->running($user,'cat'))return $existing;
             if($this->running($user,'practice'))throw ValidationException::withMessages(['paket'=>'Selesaikan latihan yang berlangsung sebelum memulai CAT.']);
             $questions=collect();
@@ -60,13 +60,16 @@ class ExamService {
     private function create(User $user,string $kind,string $mode,string $title,array $rules,$questions,?int $minutes,?ExamConfig $config): ExamAttempt {
         $now=now();
         $a=ExamAttempt::create(['user_id'=>$user->id,'exam_config_id'=>$config?->id,'kind'=>$kind,'mode'=>$mode,'title'=>$title,'rules'=>$rules,'started_at'=>$now,'expires_at'=>$minutes?$now->copy()->addMinutes($minutes):null,'status'=>'running']);
+        // Snapshot once, insert in small batches instead of one query per question.
+        $rows=[];
         foreach($questions->values() as $i=>$q){
             [$options,$explanation]=$this->snapshotOptions($q);
-            $a->questions()->create(['question_id'=>$q->id,'position'=>$i+1,'snapshot'=>[
+            $rows[]=['exam_attempt_id'=>$a->id,'question_id'=>$q->id,'position'=>$i+1,'snapshot'=>json_encode([
                 'body'=>$q->body,'image_path'=>$q->image_path,'category'=>$q->category->code,'topic'=>$q->topic->name,'topic_id'=>$q->topic_id,'explanation'=>$explanation,'reference'=>$q->reference,
                 'options'=>$options
-            ]]);
+            ],JSON_THROW_ON_ERROR),'created_at'=>$now,'updated_at'=>$now];
         }
+        foreach(array_chunk($rows,50) as $chunk)DB::table('exam_questions')->insert($chunk);
         Activity::log('Ujian dimulai',['attempt_id'=>$a->id],$user->id);
         return $a;
     }
@@ -108,10 +111,65 @@ class ExamService {
             return $out;
         },3);
     }
-    public function finish(ExamAttempt $attempt): ExamAttempt {
-        return DB::transaction(function()use($attempt){
+    /** Batch autosave; the attempt lock serializes writes and server-side expiry/finalization. */
+    public function answerBatch(ExamAttempt $attempt,array $answers): array {
+        return DB::transaction(function()use($attempt,$answers){
             $a=ExamAttempt::whereKey($attempt->id)->lockForUpdate()->firstOrFail();
-            if($a->status==='running')$this->finalize($a);
+            if($a->status==='running' && $this->expired($a))$this->finalize($a);
+            if($a->status!=='running')return $this->statusPayload($a);
+            return ['finished'=>false,'remaining'=>$this->remaining($a),'answers'=>$this->applyAnswers($a,$answers,true)];
+        },3);
+    }
+    private function remaining(ExamAttempt $a): ?int {
+        return $a->expires_at?max(0,$a->expires_at->timestamp-now()->timestamp):null;
+    }
+    public function statusPayload(ExamAttempt $a): array {
+        $out=['finished'=>$a->status==='finished','remaining'=>$this->remaining($a)];
+        // A lost response may have committed. Return the final authoritative states
+        // (not keys, explanations or scores) so the browser can reconcile its queue.
+        if($out['finished']){
+            $out['answers']=$a->questions()->select('id','exam_attempt_id')->with('answer')->get()
+                ->map(fn($q)=>['question_id'=>$q->id,'selected'=>$q->answer?->selected,'doubtful'=>(bool)($q->answer?->doubtful??false)])->values()->all();
+        }
+        return $out;
+    }
+    private function applyAnswers(ExamAttempt $a,array $answers,bool $compare): array {
+        if(!$answers)return [];
+        $questions=$a->questions()->whereIn('id',array_column($answers,'question_id'))->with('answer')->get()->keyBy('id');
+        abort_unless($questions->count()===count($answers),404);
+        $rows=[];$results=[];$now=now();
+        foreach($answers as $item){
+            $q=$questions->get($item['question_id']);
+            $old=$q->answer?->selected;
+            $oldDoubt=(bool)($q->answer?->doubtful??false);
+            $selected=$item['selected']??null;$doubtful=(bool)$item['doubtful'];
+            // A delayed retry may arrive after a newer write. Compare its confirmed
+            // base state; if stale, return the actual state for safe reconciliation.
+            $conflict=$compare && ($old!==($item['expected_selected']??null)||$oldDoubt!==(bool)($item['expected_doubtful']??false));
+            $locked=$a->mode==='learn' && $old!==null && $selected!==$old;
+            if($locked || ($conflict && ($old!==$selected || $oldDoubt!==$doubtful))){
+                $selected=$old;$doubtful=$oldDoubt;
+            }elseif($old!==$selected || $oldDoubt!==$doubtful){
+                $rows[]=['exam_question_id'=>$q->id,'selected'=>$selected,'doubtful'=>$doubtful,
+                    'answered_at'=>$selected?($old===$selected?($q->answer?->answered_at??$now):$now):null,
+                    'created_at'=>$now,'updated_at'=>$now];
+            }
+            $out=['question_id'=>$q->id,'selected'=>$selected,'doubtful'=>$doubtful,'locked'=>$locked];
+            if($a->mode==='learn' && $selected)$out['feedback']=$this->feedback($q,$selected,$a->rules);
+            $results[]=$out;
+        }
+        foreach(array_chunk($rows,100) as $chunk)DB::table('exam_answers')->upsert($chunk,['exam_question_id'],['selected','doubtful','answered_at','updated_at']);
+        return $results;
+    }
+    public function finish(ExamAttempt $attempt,array $answers=[]): ExamAttempt {
+        return DB::transaction(function()use($attempt,$answers){
+            $a=ExamAttempt::whereKey($attempt->id)->lockForUpdate()->firstOrFail();
+            if($a->status==='running'){
+                // Finish explicitly confirms the displayed pending answers. Commit
+                // them and calculate the result in one transaction, before expiry.
+                if(!$this->expired($a))$this->applyAnswers($a,$answers,false);
+                $this->finalize($a);
+            }
             return $a;
         },3);
     }
@@ -126,15 +184,22 @@ class ExamService {
     }
     private function finalize(ExamAttempt $a): void {
         $scores=array_fill_keys(self::CODES,0);$maxes=$scores;$counts=$scores;$correct=0;$wrong=0;$blank=0;
+        $progress=[];$correctIds=[];$wrongIds=[];$now=now();
         foreach($a->questions()->with('answer')->get() as $q){
             $selected=$q->answer?->selected;$f=$this->feedback($q,$selected,$a->rules);$code=$q->snapshot['category'];
             $scores[$code]+=$f['score'];$maxes[$code]+=$f['max'];$counts[$code]++;
             if(!$selected){$blank++;continue;}
             $f['correct']?$correct++:$wrong++;
-            // Serialize per-participant writes using upsert + atomic increment.
-            DB::table('learning_progress')->insertOrIgnore(['user_id'=>$a->user_id,'question_id'=>$q->question_id,'answered'=>0,'correct'=>0,'wrong'=>0,'last_wrong'=>false,'created_at'=>now(),'updated_at'=>now()]);
-            DB::table('learning_progress')->where('user_id',$a->user_id)->where('question_id',$q->question_id)->update([
-                'answered'=>DB::raw('answered+1'),'correct'=>DB::raw('correct+'.($f['correct']?1:0)),'wrong'=>DB::raw('wrong+'.($f['correct']?0:1)),'last_wrong'=>!$f['correct'],'updated_at'=>now()
+            $progress[]=['user_id'=>$a->user_id,'question_id'=>$q->question_id,'answered'=>0,'correct'=>0,'wrong'=>0,'last_wrong'=>false,'created_at'=>$now,'updated_at'=>$now];
+            if($f['correct'])$correctIds[]=$q->question_id;else $wrongIds[]=$q->question_id;
+        }
+        // Bulk initialize and atomically increment, preserving previous attempt history.
+        usort($progress,fn($x,$y)=>$x['question_id']<=>$y['question_id']);
+        foreach(array_chunk($progress,100) as $chunk)DB::table('learning_progress')->insertOrIgnore($chunk);
+        foreach([[$correctIds,true],[$wrongIds,false]] as [$ids,$isCorrect]){
+            sort($ids);
+            foreach(array_chunk($ids,100) as $chunk)DB::table('learning_progress')->where('user_id',$a->user_id)->whereIn('question_id',$chunk)->update([
+                'answered'=>DB::raw('answered+1'),'correct'=>DB::raw('correct+'.($isCorrect?1:0)),'wrong'=>DB::raw('wrong+'.($isCorrect?0:1)),'last_wrong'=>!$isCorrect,'updated_at'=>$now
             ]);
         }
         $end=$a->expires_at && now()->greaterThan($a->expires_at)?$a->expires_at:now();

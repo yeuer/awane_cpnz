@@ -44,3 +44,25 @@
     });
     select(grid.dataset.current);
 })();
+
+// Reconcile a pending local queue even when a disconnected user reopened the
+// result directly after the server closed the attempt. Never resend after expiry.
+(()=>{
+    const warning=document.getElementById('result-sync-warning');
+    if(!warning)return;
+    const key='awane-v9-pending-'+warning.dataset.user+'-'+warning.dataset.attempt;
+    const actual=new Map(JSON.parse(document.getElementById('result-saved-answers').textContent).map(x=>[x.question_id,x]));
+    const stores=[];
+    for(const name of ['localStorage','sessionStorage'])try{stores.push(window[name])}catch{}
+    let rows=null;
+    for(const store of stores)try{const raw=store.getItem(key);if(raw!==null){rows=JSON.parse(raw);break}}catch{}
+    if(!Array.isArray(rows))return;
+    const unmatched=rows.filter(x=>x&&actual.has(x.question_id)&&(actual.get(x.question_id).selected!==x.selected||actual.get(x.question_id).doubtful!==x.doubtful));
+    if(unmatched.length){
+        warning.hidden=false;
+        warning.textContent=unmatched.length+' perubahan jawaban/tanda ragu belum diterima server saat ujian ditutup. Hasil menggunakan jawaban terakhir yang tercatat di server.';
+        // Preserve this local warning for later access to this result.
+        return;
+    }
+    for(const store of stores)try{store.removeItem(key)}catch{}
+})();
